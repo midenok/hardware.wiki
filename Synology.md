@@ -1,0 +1,8 @@
+### Leds off at night (works on DS211j)
+
+[crontab](https://raw.github.com/lkde/hardware/master/synology/crontab)  
+[leds.sh](https://raw.github.com/lkde/hardware/master/synology/leds.sh)
+
+### Links
+
+[How to Migrate between Synology Systems](http://forum.synology.com/wiki/index.php/How_to_Migrate_between_Synology_Systems)
