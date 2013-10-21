@@ -1,1 +1,1 @@
-Developers of software for hardware are hidden behind 'Support centers'. Which have the goal to not let feedback get back to developers. Very carefree position, isn't it?
+Developers of software for hardware are hidden behind 'Support centers'. Which have the goal to not let feedback get back to developers. Very luxurious and carefree position, isn't it?
