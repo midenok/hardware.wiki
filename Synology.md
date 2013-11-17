@@ -8,3 +8,4 @@
 [How to Migrate between Synology Systems](http://forum.synology.com/wiki/index.php/How_to_Migrate_between_Synology_Systems)  
 [Install Optware](http://forum.synology.com/wiki/index.php/Overview_on_modifying_the_Synology_Server,_bootstrap,_ipkg_etc#ipkg)  
 [Spindown](http://forum.synology.com/wiki/index.php/Spindown_issues)
+[Working with indexes](http://wacha.ch/wiki/synology)
