@@ -3,6 +3,16 @@
 [crontab](https://raw.github.com/lkde/hardware/master/synology/crontab)  
 [leds.sh](https://raw.github.com/lkde/hardware/master/synology/leds.sh)
 
+### How to install optware-devel
+
+```
+ipkg install libidn
+ipkg download wget-ssl
+ipkg remove wget
+ipkg install wget-ssl_*.ipk
+ipkg install optware-devel
+```
+
 ### Links
 
 * [How to Migrate between Synology Systems](http://forum.synology.com/wiki/index.php/How_to_Migrate_between_Synology_Systems)  
