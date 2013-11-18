@@ -5,6 +5,7 @@
 
 ### How to install optware-devel
 
+Since [this](http://blog.debruin.org/post/2012/03/19/Minor-optware-flaw-with-optware-devel-package) bug, you need to replace `wget` with `wget-ssl` by hand:
 ```
 ipkg install libidn
 ipkg download wget-ssl
