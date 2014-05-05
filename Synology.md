@@ -1,6 +1,6 @@
 ### Paths and binaries info
-`/volumeX/@appstore/*`: package homes
-`/volumeX/@appstore/DownloadStation/bin/synobttool`: this one starts transmission
+- `/volumeX/@appstore/*`: package homes
+- `/volumeX/@appstore/DownloadStation/bin/synobttool`: this one starts transmission
 
 ### PostgreSQL databases
 ```
