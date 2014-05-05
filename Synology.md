@@ -1,6 +1,25 @@
 ### Useful paths
 `/volumeX/@appstore/*`: package homes
 
+### PostgreSQL databases
+```
+$ /usr/bin/psql -l
+                                List of databases
+      Name      |  Owner   | Encoding  | Collate | Ctype |   Access privileges
+----------------+----------+-----------+---------+-------+-----------------------
+ download       | postgres | SQL_ASCII | C       | C     |
+ mediaserver    | postgres | SQL_ASCII | C       | C     |
+ photo          | postgres | SQL_ASCII | C       | C     |
+ postgres       | postgres | SQL_ASCII | C       | C     |
+ synolog        | postgres | SQL_ASCII | C       | C     |
+ template0      | postgres | SQL_ASCII | C       | C     | =c/postgres          +
+                |          |           |         |       | postgres=CTc/postgres
+ template1      | postgres | SQL_ASCII | C       | C     | postgres=CTc/postgres+
+                |          |           |         |       | =c/postgres
+ video_metadata | postgres | SQL_ASCII | C       | C     |
+(8 rows)
+```
+
 ### Download station location of default save folder
 ```
 $ /usr/bin/psql download
