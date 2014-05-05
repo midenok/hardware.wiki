@@ -1,3 +1,6 @@
+### Useful paths
+`/volumeX/@appstore/*`: package homes
+
 ### Leds off at night (works on DS211j)
 
 [crontab](https://raw.github.com/lkde/hardware/master/synology/crontab)  
