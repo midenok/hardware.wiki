@@ -1,6 +1,36 @@
 ### Useful paths
 `/volumeX/@appstore/*`: package homes
 
+### Download station location of default save folder
+```
+$ /usr/bin/psql download
+psql (9.3.3)
+Type "help" for help.
+
+download=# \d
+                     List of relations
+ Schema |            Name            |   Type   |  Owner
+--------+----------------------------+----------+----------
+ public | download_queue             | table    | postgres
+ public | download_queue_task_id_seq | sequence | postgres
+ public | rss_feed                   | table    | postgres
+ public | rss_feed_id_seq            | sequence | postgres
+ public | rss_filter                 | table    | postgres
+ public | rss_filter_id_seq          | sequence | postgres
+ public | rss_item                   | table    | postgres
+ public | rss_item_id_seq            | sequence | postgres
+ public | sysconf                    | table    | postgres
+ public | user_setting               | table    | postgres
+(10 rows)
+
+download=# select * from user_setting;
+ username | uid  |    share_folder    | user_disabled | delete_watchtorrent | watchfolder | enable_watchffolder
+----------+------+--------------------+---------------+---------------------+-------------+---------------------
+ admin    | 1024 | share2/learn/music | f             | f                   |             | f
+(1 row)
+
+download=#
+```
 ### Leds off at night (works on DS211j)
 
 [crontab](https://raw.github.com/lkde/hardware/master/synology/crontab)  
