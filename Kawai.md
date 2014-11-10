@@ -1,0 +1,1 @@
+[Firmware updates](http://www.kawai-global.com/support/updates.html)
