@@ -67,6 +67,18 @@ ipkg install wget-ssl_*.ipk
 ipkg install optware-devel
 ```
 
+### Reindexing dir
+Usually indexing is done automatically when you work in Web interface or via windows share. But it won't work if you do changes from shell. In nutshell, what you have to do is just run the command:
+```
+synoindex -A "`pwd`"
+```
+from the dir you made changes. Check file `/var/spool/syno_indexing_queue` for mistakes. You can
+```
+killall synoindexd
+killall synoindexscand
+```
+to forcefully stop current indexing (they will be restarted and start reading `syno_indexing_queue` again).
+
 ### Links
 
 * [How to Migrate between Synology Systems](http://forum.synology.com/wiki/index.php/How_to_Migrate_between_Synology_Systems)  
