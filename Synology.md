@@ -72,7 +72,11 @@ Usually indexing is done automatically when you work in Web interface or via win
 ```
 synoindex -A "`pwd`"
 ```
-from the dir you made changes. Check file `/var/spool/syno_indexing_queue` for mistakes. You can
+from the dir you made changes. If dir was already indexed, it is enough to run:
+```
+synoindex -R "`pwd`"
+```
+Check file `/var/spool/syno_indexing_queue` for mistakes. You can
 ```
 killall synoindexd
 killall synoindexscand
