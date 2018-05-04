@@ -2,3 +2,5 @@ Developers of software for hardware are hidden behind 'Support centers'. Which h
 
 
 Philips 55 box size: 1338 x 907 x 198
+
+Dell Latitude E7270
