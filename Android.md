@@ -18,3 +18,14 @@ remove any entries in /data/system/packages.xml
 remove any entries in /data/system/packages.list
 edit AndroidManifest.xml and get rid of android:sharedUserId="android.uid.shared"
 ```
+
+### Undeleting files
+0. First of all! Stop creating new files, close all apps. If you will need to run something, better DELETE first some needless files as much as possible to free more space and get more chances to keep your deleted files intact. Of course you will have to know what partition you need to free. High chances its the one that is mounted as /data (your local and deleted files are in /data/media or something like that).
+1. Copy your partition with `dd` to micro SD card by 4Gb pieces:
+```
+dd if=/dev/dm-0 of=/sdcard/x1...n bs=1048576 count=4095
+```
+2. Move all pieces to linux system, concatenate with `cat`.
+3. Use `testdisk` to recover. This is most versatile tool for extfs undelete. It allows to undel from specific directory and undeletes even broken files and works really fast (apart from heuristic scanners). So you will be sure that everything that is possible is undeleted or overwritten.
+
+My answer is [here](https://android.stackexchange.com/questions/15869/how-can-i-recover-a-deleted-file-on-android).
