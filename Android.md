@@ -29,3 +29,10 @@ dd if=/dev/dm-0 of=/sdcard/x1...n bs=1048576 count=4095
 3. Use `testdisk` to recover. This is most versatile tool for extfs undelete. It allows to undel from specific directory and undeletes even broken files and works really fast (apart from heuristic scanners). So you will be sure that everything that is possible is undeleted or overwritten.
 
 My answer is [here](https://android.stackexchange.com/questions/15869/how-can-i-recover-a-deleted-file-on-android).
+
+### Dump firmware
+```
+adb root
+adb shell su -c setenforce 0
+adb -d shell su -c dd if=/dev/block/mmcblk0 bs=4096 > F:\mmc.bin
+```
