@@ -34,7 +34,7 @@ My answer is [here](https://android.stackexchange.com/questions/15869/how-can-i-
 ```
 adb root
 adb shell su -c setenforce 0
-adb -d shell su -c dd if=/dev/block/mmcblk0 bs=4096 > F:\mmc.bin
+adb shell 'dd if=/dev/block/mmcblk0 2>/dev/null' > mmcblk0.img
 ```
 ### Some flash script (sec_offline_update_image.cmd)
 ```
