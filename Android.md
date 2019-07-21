@@ -36,3 +36,27 @@ adb root
 adb shell su -c setenforce 0
 adb -d shell su -c dd if=/dev/block/mmcblk0 bs=4096 > F:\mmc.bin
 ```
+### Some flash script (sec_offline_update_image.cmd)
+```
+fastboot oem backup_config
+fastboot oem start_partitioning
+fastboot flash /tmp/partition.tbl .\partition.tbl
+fastboot oem partition /tmp/partition.tbl
+fastboot erase system
+fastboot erase cache
+fastboot erase spare
+fastboot erase data
+fastboot erase userdata
+fastboot erase APD
+fastboot erase ADF
+fastboot oem stop_partitioning
+fastboot flash dnx .\sec-dnx_fwr.bin
+fastboot flash ifwi .\sec-ifwi-prod.bin
+fastboot flash boot .\boot_sign.bin
+fastboot flash recovery .\recovery_sign.bin
+fastboot flash fastboot .\droidboot_sign.bin
+fastboot flash splashscreen .\splash_sign.bin
+fastboot flash APD .\APD.img
+fastboot flash system .\system.img
+fastboot reboot-bootloader
+```
