@@ -30,6 +30,10 @@ dd if=/dev/dm-0 of=/sdcard/x1...n bs=1048576 count=4095
 
 My answer is [here](https://android.stackexchange.com/questions/15869/how-can-i-recover-a-deleted-file-on-android).
 
+### Check if device encrypted
+```
+adb shell getprop ro.crypto.state
+```
 ### Dump firmware
 ```
 adb root
