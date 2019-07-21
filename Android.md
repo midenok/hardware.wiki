@@ -36,6 +36,10 @@ adb root
 adb shell su -c setenforce 0
 adb shell 'dd if=/dev/block/mmcblk0 2>/dev/null' > mmcblk0.img
 ```
+#### Some partitions
+```
+adb shell 'dd if=/dev/block/platform/msm_sdcc.1/by-name/XXXXXX 2>/dev/null' > XXXXXX.img
+```
 ### Some flash script (sec_offline_update_image.cmd)
 ```
 fastboot oem backup_config
