@@ -68,3 +68,6 @@ fastboot flash APD .\APD.img
 fastboot flash system .\system.img
 fastboot reboot-bootloader
 ```
+
+### Links
+* https://android.stackexchange.com/questions/98228/removing-encryption-from-recovery
