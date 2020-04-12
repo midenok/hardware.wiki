@@ -6,7 +6,7 @@ MSB|LSB|Prog|Num|Name|Notes
 63|1|2|01/02|Photopia
 63|1|3|01/03|Pearl
 63|1|4|01/04|Pulse
-63|1|5|01/05|Cell|Steel percussion
+63|1|5|01/05|Cell|Mallet steel
 63|1|6|01/06|Pixel
 63|1|7|01/07|Serene
 63|1|8|01/08|Electron
