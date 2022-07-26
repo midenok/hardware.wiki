@@ -2,6 +2,15 @@
 - `/volumeX/@appstore/*`: package homes
 - `/volumeX/@appstore/DownloadStation/bin/synobttool`: this one starts transmission
 
+#### /etc
+System-wide Unix configuration. Originally copy of `/etc.defaults`, meant to override `/etc.defaults`.
+
+#### /etc.defaults
+Meant to be template for `/etc` but in practice sometimes is used instead of `/etc`. F.ex. `rc.subr` is loaded from `/etc` in one script and from `/etc.defaults` in other scripts.
+
+#### /etc.defaults/rc.subr
+Subroutines library.
+
 ### PostgreSQL databases
 ```
 $ /usr/bin/psql -l
