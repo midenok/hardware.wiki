@@ -9,7 +9,10 @@ System-wide Unix configuration. Originally copy of `/etc.defaults`, meant to ove
 Meant to be template for `/etc` but in practice sometimes is used instead of `/etc`. F.ex. `rc.subr` is loaded from `/etc` in one script and from `/etc.defaults` in other scripts.
 
 #### /etc.defaults/rc.subr
-Subroutines library.
+Subroutines library like `MkSwapRaid()`, etc. These can be tweaked f.ex. to change how swap is mounted.
+
+### Swap setup
+By default swap is built as Raid-1 from partition 2 of each harddrive (see `SYNOTurnOnSwap()`, `MkSwapRaid()`).
 
 ### PostgreSQL databases
 ```
