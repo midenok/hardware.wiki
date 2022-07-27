@@ -14,6 +14,13 @@ Subroutines library like `MkSwapRaid()`, etc. These can be tweaked f.ex. to chan
 ### Swap setup
 By default swap is built as Raid-1 from partition 2 of each harddrive (see `SYNOTurnOnSwap()`, `MkSwapRaid()`).
 
+### Superblock endianness problem
+System volume (Raid-1 /dev/md0 -> /dev/sda[12]) has [superblock version 0.9](https://raid.wiki.kernel.org/index.php/RAID_superblock_formats#The_version-0.90_Superblock_Format). This old version has machine-dependent endianness. When you try to mount DSM on little-endian you get:
+```
+mdadm -E -e0 /dev/sde1
+mdadm: No super block found on /dev/sde1 (Expected magic a92b4efc, got fc4e2ba9)
+```
+
 ### PostgreSQL databases
 ```
 $ /usr/bin/psql -l
