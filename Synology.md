@@ -20,6 +20,13 @@ System volume (Raid-1 /dev/md0 -> /dev/sda[12]) has [superblock version 0.9](htt
 mdadm -E -e0 /dev/sde1
 mdadm: No super block found on /dev/sde1 (Expected magic a92b4efc, got fc4e2ba9)
 ```
+Synology hardware depends on 0.9 superblock. If you convert it to 1.2 it just won't boot (maybe because Synology depends on initrd location address).
+
+If you convert endianness with:
+```
+mdadm --assemble -Ubyteorder /dev/md1 /dev/sdd1 /dev/sde1
+```
+you are able to access files on desktop but this just doesn't boot on Synology as well. Though Syno recovers superblock back to big-endian (fc4e2ba9) it doesn't boot nonetheless on first, second and any boot. Old filesystem is still present.
 
 ### PostgreSQL databases
 ```
