@@ -2,6 +2,12 @@
 - `/volumeX/@appstore/*`: package homes
 - `/volumeX/@appstore/DownloadStation/bin/synobttool`: this one starts transmission
 
+#### /.noroot
+When exists boot into _network install mode_.
+```
+touch /.noroot
+reboot
+```
 #### /etc
 System-wide Unix configuration. Originally copy of `/etc.defaults`, meant to override `/etc.defaults`.
 
