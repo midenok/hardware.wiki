@@ -27,7 +27,7 @@ You can convert endianness with:
 mdadm --assemble -Ubyteorder /dev/md0 /dev/sdd1 /dev/sde1
 ```
 
-but make sure **preferred minor** stays the same. In my case on Synology it was 0, so after -U it must be 0, otherwise DSM won't boot!
+but make sure **preferred minor** stays the same! In my case on Synology it was 0, so after -U it must be 0, otherwise DSM won't boot!
 
 To fix preferred minor:
 ```
