@@ -3,7 +3,7 @@
 - `/volumeX/@appstore/DownloadStation/bin/synobttool`: this one starts transmission
 
 #### /.noroot
-When exists boot into _network install mode_.
+When exists boot into _network install mode_ (firmware reinstall web interface).
 ```
 touch /.noroot
 reboot
