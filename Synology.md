@@ -15,18 +15,24 @@ Subroutines library like `MkSwapRaid()`, etc. These can be tweaked f.ex. to chan
 By default swap is built as Raid-1 from partition 2 of each harddrive (see `SYNOTurnOnSwap()`, `MkSwapRaid()`).
 
 ### Superblock endianness problem
-System volume (Raid-1 /dev/md0 -> /dev/sda[12]) has [superblock version 0.9](https://raid.wiki.kernel.org/index.php/RAID_superblock_formats#The_version-0.90_Superblock_Format). This old version has machine-dependent endianness. When you try to mount DSM on little-endian you get:
+System volume (Raid-1 /dev/md0 -> /dev/sda[12]) has [superblock version 0.9](https://raid.wiki.kernel.org/index.php/RAID_superblock_formats#The_version-0.90_Superblock_Format). This old superblock version has machine-dependent endianness. When you try to mount DSM on little-endian you get:
 ```
 mdadm -E -e0 /dev/sde1
 mdadm: No super block found on /dev/sde1 (Expected magic a92b4efc, got fc4e2ba9)
 ```
-Synology hardware depends on 0.9 superblock. If you convert it to 1.2 it just won't boot (maybe because Synology depends on initrd location address).
+Synology bootup process depends on 0.9 superblock. If you convert it to 1.2 it just won't boot (maybe because Synology depends on initrd location address).
 
-If you convert endianness with:
+You can convert endianness with:
 ```
-mdadm --assemble -Ubyteorder /dev/md1 /dev/sdd1 /dev/sde1
+mdadm --assemble -Ubyteorder /dev/md0 /dev/sdd1 /dev/sde1
 ```
-you are able to access files on desktop but this just doesn't boot on Synology as well. Though Syno recovers superblock back to big-endian (fc4e2ba9) it doesn't boot nonetheless on first, second and any boot. Old filesystem is still present.
+
+but make sure **preferred minor** stays the same. In my case on Synology it was 0, so after -U it must be 0, otherwise DSM won't boot!
+
+To fix preferred minor:
+```
+mdadm -AUsuper-minor /dev/md0 /dev/sdd1 /dev/sde1
+```
 
 ### PostgreSQL databases
 ```
