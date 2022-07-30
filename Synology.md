@@ -17,8 +17,12 @@ Meant to be template for `/etc` but in practice sometimes is used instead of `/e
 #### /etc.defaults/rc.subr
 Subroutines library like `MkSwapRaid()`, etc. These can be tweaked f.ex. to change how swap is mounted.
 
-### Swap setup
+### Swap setup and system auto-resync between drives
 By default swap is built as Raid-1 from partition 2 of each harddrive (see `SYNOTurnOnSwap()`, `MkSwapRaid()`).
+
+Apply patched [rc.subr](https://github.com/midenok/hardware/blob/master/synology/etc.defaults/rc.subr) to enable Raid-0 for swap. If any of the drive was pulled out the bootup falls back to Raid-1 instead. Note that in Raid-0 mode swap size is 2 times bigger (4 Gb) than in Raid-1 (2 Gb).
+
+The patch also re-adds pulled out drives to system volume (/dev/md0). The drives are resynced quickly enough. When resync is in progress it is not good to pull out active drive (the one with the source of the synced data).
 
 ### Superblock endianness problem
 System volume (Raid-1 /dev/md0 -> /dev/sda[12]) has [superblock version 0.9](https://raid.wiki.kernel.org/index.php/RAID_superblock_formats#The_version-0.90_Superblock_Format). This old superblock version has machine-dependent endianness. When you try to mount DSM on little-endian you get:
