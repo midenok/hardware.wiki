@@ -99,6 +99,8 @@ download=#
 [leds.sh](https://raw.github.com/lkde/hardware/master/synology/leds.sh)
 
 ### How to install optware-devel
+[How to install IPKG](https://community.synology.com/enu/forum/10/post/127148)
+or [Install Entware](https://github.com/Entware/Entware/wiki/Install-on-Synology-NAS)
 
 Since [this](http://blog.debruin.org/post/2012/03/19/Minor-optware-flaw-with-optware-devel-package) bug, you need to replace `wget` with `wget-ssl` by hand:
 ```
