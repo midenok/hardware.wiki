@@ -11,3 +11,5 @@ Config file:
 ```
 %appdata%\..\Local\PS3BluMote\settings.ini
 ```
+
+[settings.ini](https://github.com/midenok/hardware/blob/master/ps3bluemote/settings.ini)
