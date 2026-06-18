@@ -1,7 +1,7 @@
 1. wg iface
 ```
-/interface/wireguard/add \
-    name=wg-vpn \
+/interface/wiregurd/add \
+    name=wg0 \
     private-key="PrivateKey" \
     listen-port=0 \
     disabled=no
@@ -9,8 +9,8 @@
 
 2. wg peer
 ```
-/interface/wireguard/peers/add \
-    interface=wg-vpn \
+/interface/wiregurd/peers/add \
+    interface=wg0 \
     public-key="PublicKey" \
     preshared-key="PresharedKey" \
     endpoint-address=Endpoint \
