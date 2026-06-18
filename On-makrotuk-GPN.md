@@ -1,3 +1,4 @@
+
 1. wg iface
 ```
 /interface/wiregurd/add \
@@ -19,11 +20,14 @@
     persistent-keepalive=25
 ```
 
-3. ip addr bound to wg iface
+3. ip addr bound to wg0
 ```
 /ip/address/add \
     address=Address \
     interface=wg-vpn \
     network=AddressNet
 ```
-
+4. wg iface to WAN list
+5. set prio for dhcp route to 10 /ip/dhcp client/default route distance
+6. add default route for wg0 prio 1
+7. add routes to dns
