@@ -24,7 +24,7 @@
 ```
 /ip/address/add \
     address=Address \
-    interface=wg-vpn \
+    interface=wg0 \
     network=AddressNet
 ```
 4. wg iface to WAN list
